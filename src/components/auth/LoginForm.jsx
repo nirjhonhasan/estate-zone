@@ -1,0 +1,71 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Mail } from "lucide-react";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { signIn } from "@/lib/auth-client";
+import IconInput from "./IconInput";
+import PasswordInput from "./PasswordInput";
+import SubmitButton from "./SubmitButton";
+
+// Each field fades up one after another (different delay)
+const appear = "animate-in fade-in slide-in-from-bottom-4 duration-700 fill-mode-both";
+const label = "text-xs uppercase tracking-[0.2em] text-white/60";
+
+export default function LoginForm() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault(); // stop the page from reloading
+    setError("");
+
+    // 1. Collect all the form values
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+    // data = { email: "...", password: "..." }
+
+    // 2. Send them to Better Auth
+    setLoading(true);
+    const { error } = await signIn.email({
+      email: data.email,
+      password: data.password,
+    });
+    setLoading(false);
+
+    // 3. Show an error, or go to the homepage
+    if (error) {
+      setError(error.message || "Sign in failed");
+      return;
+    }
+    router.push("/");
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <FieldGroup className="gap-5">
+        <Field className={`${appear} delay-100`}>
+          <FieldLabel htmlFor="email" className={label}>Email</FieldLabel>
+          <IconInput icon={Mail} id="email" name="email" type="email" placeholder="you@example.com" required />
+        </Field>
+
+        <Field className={`${appear} delay-200`}>
+          <FieldLabel htmlFor="password" className={label}>Password</FieldLabel>
+          <PasswordInput id="password" name="password" placeholder="••••••••" required />
+        </Field>
+
+        {error && (
+          <FieldError className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-red-300 animate-in fade-in zoom-in-95">
+            {error}
+          </FieldError>
+        )}
+
+        <div className={`${appear} delay-300`}>
+          <SubmitButton loading={loading}>Sign in</SubmitButton>
+        </div>
+      </FieldGroup>
+    </form>
+  );
+}

@@ -56,7 +56,8 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - API route: `src/app/api/auth/[...all]/route.ts` (`toNextJsHandler(auth)` → GET/POST).
 - Client: `src/lib/auth-client.ts` exports `authClient` (no `baseURL`, because the app is same-origin) and destructures `signIn`, `signUp`, `signOut`, `useSession` from it. Only use these in Client Components (`"use client"`).
 - Server-side session check: `await auth.api.getSession({ headers: await headers() })` with `headers` from `next/headers`.
-- Enabled sign-in methods: **email/password** (`emailAndPassword.enabled`). Add social providers under `socialProviders` in `auth.ts`.
+- Enabled sign-in methods: **email/password** (`emailAndPassword.enabled`) and **Google** (`socialProviders.google`, env `GOOGLE_CLIENT_ID` / `GOOGLE_SECRET`). The Google redirect URI is `<BETTER_AUTH_URL>/api/auth/callback/google`. The client calls `signIn.social({ provider: "google" })`.
+- Auth pages: `src/app/(auth)/login` and `src/app/(auth)/register` (no navbar). Their pieces are in `src/components/auth/`. Forms read values with `Object.fromEntries(new FormData(form).entries())`.
 - **User roles**: `user.additionalFields.role` (string, default `"customer"`, `input: false`). Every new user gets `customer`, and clients can't set or change the role through sign-up or update-user. Change a role only from trusted server code (e.g. an admin action that writes the `user` collection directly). Read it as `session.user.role`. The client has `inferAdditionalFields<typeof auth>()`, so `role` is typed there too.
 - Protect role-restricted pages and actions on the server by checking `session.user.role`. Never trust a role sent from the client.
 
