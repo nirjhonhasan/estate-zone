@@ -90,8 +90,8 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.828 0.189 84.429); /* gold (amber-400) */
+  --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -101,20 +101,20 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.828 0.189 84.429);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.17 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-primary: oklch(0.828 0.189 84.429);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.24 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0.828 0.189 84.429);
 }
 
 @layer base {
@@ -123,6 +123,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* never scroll sideways because of glows or animations */
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
@@ -141,6 +143,27 @@
   /* Light beam moving across the photo */
   --animate-light-sweep: light-sweep 8s ease-in-out infinite;
 
+  /* Endless sideways scroll (about page word band) */
+  --animate-marquee: marquee 40s linear infinite;
+  /* Gold line sliding down (about page "Scroll" hint) */
+  --animate-scroll-line: scroll-line 2s ease-in-out infinite;
+  /* Hanging sign swinging gently (404 page) */
+  --animate-swing: swing 4s ease-in-out infinite;
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  @keyframes scroll-line {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(200%); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   @keyframes ken-burns {
     from { transform: scale(1) translate(0, 0); }
     to { transform: scale(1.15) translate(-2%, -2%); }

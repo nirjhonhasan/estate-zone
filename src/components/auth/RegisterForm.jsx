@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { getRedirectPath } from "@/lib/redirectPath";
 import { Mail, User } from "lucide-react";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { signUp } from "@/lib/auth-client";
@@ -51,7 +52,7 @@ export default function RegisterForm() {
       setError(error.message || "Sign up failed");
       return;
     }
-    router.push("/");
+    router.push(getRedirectPath());
   }
 
   return (

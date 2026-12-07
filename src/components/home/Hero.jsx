@@ -11,6 +11,7 @@ export default function Hero() {
         src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80"
         alt="Modern luxury house"
         fill
+        sizes="100vw"
         priority
         className="object-cover opacity-70 animate-in zoom-in-110 duration-[3000ms]"
       />

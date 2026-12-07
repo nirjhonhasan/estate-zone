@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/auth-client";
+import { getRedirectPath } from "@/lib/redirectPath";
 import GoogleIcon from "./GoogleIcon";
 
 // "Continue with Google" button (works for both sign in and sign up)
@@ -15,7 +16,7 @@ export default function GoogleButton() {
     // Sends the user to Google, then back to the homepage
     await signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: getRedirectPath(),
       errorCallbackURL: "/login",
     });
   }

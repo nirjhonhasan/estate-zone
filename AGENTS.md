@@ -60,6 +60,36 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Auth pages: `src/app/(auth)/login` and `src/app/(auth)/register` (no navbar). Their pieces are in `src/components/auth/`. Forms read values with `Object.fromEntries(new FormData(form).entries())`.
 - **User roles**: `user.additionalFields.role` (string, default `"customer"`, `input: false`). Every new user gets `customer`, and clients can't set or change the role through sign-up or update-user. Change a role only from trusted server code (e.g. an admin action that writes the `user` collection directly). Read it as `session.user.role`. The client has `inferAdditionalFields<typeof auth>()`, so `role` is typed there too.
 - Protect role-restricted pages and actions on the server by checking `session.user.role`. Never trust a role sent from the client.
+- Server helpers: `src/lib/session.js` has `getSession()` (cached per request) and `requireUser()` (redirects to `/login`). `src/lib/db.js` exports the shared MongoDB `client` / `db`, which Better Auth also uses. The database name comes from `MONGODB_URI` (`estate-zone`).
+
+### Dashboard (`src/app/dashboard`)
+- shadcn `sidebar` layout. The sidebar frame (`AppSidebar`) renders outside Suspense. Only the role-based parts (`SidebarNav`, `SidebarUser`) stream inside `<Suspense>`, which avoids hydration mismatches with the mobile sheet.
+- Role-based: `DashboardContent` renders `AdminOverview` (real counts from MongoDB) or `CustomerOverview`. Sidebar links per role are in `components/dashboard/sidebar/navItems.js` (`soon: true` = not built yet).
+- Profile lives at `/dashboard/profile`. `RoleSection` changes with the role.
+- Under `cacheComponents`, anything reading `headers()`/session must sit inside `<Suspense>`, and Suspense fallbacks must not use `Math.random()` (shadcn `SidebarMenuSkeleton` does, so don't use it as a fallback).
+- The whole site uses the `dark` theme (set on `<html>`), with gold `--primary`.
+
+### Properties (`src/app/(main)/properties`)
+- Data lives in the MongoDB `properties` collection (shared with estate-server). Query helpers and the document shape are in `src/lib/properties.js`: `title`, `price` (number, BDT), `purpose` (`sale`/`rent`), `category`, `location.{city,area}`, `bedrooms`, `bathrooms`, `size` (sqft), `images[]`, `featured`, `createdAt`.
+- Filters live in the URL (`?q=&purpose=&category=&city=&minPrice=&maxPrice=&beds=&sort=&page=`). `readFilters()` validates them, and `propertiesUrl()` (`components/properties/propertiesUrl.js`) builds links. Sidebar options (categories, cities, price range) come from the database.
+- The hero is static. `Listings` streams inside `<Suspense>`, awaits `searchParams`, then calls `await connection()` before database reads. Because `partialPrefetching` is on, the MongoDB driver's `new Date()` would otherwise raise "unstable value while prerendering".
+- Empty database → `EmptyListings`. Filters with no results → `NoMatches`. Property images use `next/image` with `unoptimized`, so any host works.
+- Details page: `/properties/[id]` (`components/property-details/`). `getPropertyById` is wrapped in React `cache`, so `generateMetadata` and the page share one query. An unknown id renders `[id]/not-found.js`. The page includes a gallery with a full-screen viewer, key facts, amenities, an info table, a Google map embed, a sticky `BookingPanel`, similar homes, and a bottom bar on mobile.
+- Bookings: the `bookings` collection, with logic in `src/lib/bookings.js` (validation, one pending request per user/property/type). Types are `visit`, `buy` (sale only) and `rent` (rent only). Visit time slots are in `src/lib/bookingOptions.js`, which is client-safe.
+- API routes: `GET /api/properties` (same filters as the page), `GET /api/properties/[id]`, `POST /api/bookings` (signed in, else 401) and `GET /api/bookings` (the user's own requests).
+- Sign-in pages honor `?redirect=/path` (`src/lib/redirectPath.js`, same-site paths only).
+- Sample data: run `npm run seed` in estate-server (`data/sampleProperties.js`). Samples have `sample: true` and are replaced on each run.
+- Other site pages: `/about`, `/contact` (contact form → `contactMessages` collection), the footer newsletter (→ `newsletter` collection), and `app/not-found.js`.
+
+### Admin dashboard
+- Guards in `src/lib/session.js`: `requireAdmin()` (pages; redirects non-admins to `/dashboard`) and `getAdmin()` (server actions; returns null if not admin). Every admin action checks again on the server.
+- Admin reads are in `src/lib/admin.js`. Mutations are server actions in `src/lib/actions/`: `adminUsers` (`setUserRole`; an admin can't change their own role), `adminProperties` (create/update/delete; delete cancels open bookings), `adminBookings` (`reviewBooking` approve/reject pending only), `adminMessages`, `payments`.
+- Property form: `components/dashboard/admin/properties/PropertyForm.jsx` → `parsePropertyForm()` in `src/lib/propertyForm.js` (validation). Images are links, one per line (no upload yet). Options are in `src/lib/propertyOptions.js`.
+- Pages: `/dashboard/users`, `/dashboard/properties` (+ `/new`, `/[id]/edit`), `/dashboard/bookings` (admin table or customer cards, chosen by role), `/dashboard/messages` (contact messages + newsletter).
+- Booking flow: `pending` → admin approves → `approved` → customer pays at `/dashboard/bookings/[id]/pay` → `paid`. Visits stop at `approved`. Approving buy/rent stores `amount` from `paymentAmount()` (rent = 1 month, buy = 10%).
+- Payment is a demo: no card/wallet details are collected. It writes a `transactionId` and a row in the `payments` collection (used for the revenue stat).
+- Bookings and payments store `user: {id, name, email}` and `property: {id, title, …}` snapshots.
+- `SidebarInset` has `min-w-0` so wide tables scroll inside their card.
 
 ### Environment variables (`.env`, gitignored)
 - `MONGODB_URI`: MongoDB connection string. Include the database name.

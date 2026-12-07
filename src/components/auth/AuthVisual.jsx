@@ -7,7 +7,7 @@ export default function AuthVisual({ image, quote, author }) {
   return (
     <div className="relative hidden overflow-hidden lg:block">
       {/* Photo with slow zoom */}
-      <Image src={image} alt="Luxury home" fill priority className="object-cover animate-ken-burns" />
+      <Image src={image} alt="Luxury home" fill sizes="55vw" priority className="object-cover animate-ken-burns" />
 
       {/* Dark overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/50" />

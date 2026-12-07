@@ -4,7 +4,7 @@ import { navLinks } from "./links";
 // Desktop menu (hidden on small screens)
 export default function NavLinks() {
   return (
-    <ul className="hidden items-center gap-10 md:flex">
+    <ul className="hidden items-center gap-6 md:flex lg:gap-10">
       {navLinks.map((link) => (
         <li key={link.href}>
           <Link

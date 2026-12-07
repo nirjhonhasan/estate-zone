@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useSession, signOut } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
+import UserMenu from "./UserMenu";
 
 export default function AuthButtons() {
   const { data: session, isPending } = useSession();
@@ -11,20 +12,8 @@ export default function AuthButtons() {
   // While checking the session, keep the space empty
   if (isPending) return <div className="h-9 w-40" />;
 
-  // Signed in: show the user's name and a sign-out button
-  if (session) {
-    return (
-      <div className="flex items-center gap-4">
-        <span className="text-sm text-white/80">Hi, {session.user.name}</span>
-        <button
-          onClick={() => signOut()}
-          className={cn(buttonVariants({ variant: "outline" }), "border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white")}
-        >
-          Sign out
-        </button>
-      </div>
-    );
-  }
+  // Signed in: name + avatar with a popup menu
+  if (session) return <UserMenu user={session.user} />;
 
   // Signed out: show sign-in and sign-up buttons
   return (
