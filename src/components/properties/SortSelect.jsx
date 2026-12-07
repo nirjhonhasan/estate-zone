@@ -30,7 +30,9 @@ export default function SortSelect({ filters }) {
         className="min-w-0 cursor-pointer bg-transparent py-2 outline-none [&_option]:bg-neutral-900"
       >
         {sortOptions.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
         ))}
       </select>
     </label>

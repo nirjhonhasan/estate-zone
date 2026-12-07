@@ -15,7 +15,9 @@ export default function ValuesSection() {
         {values.map((value, i) => (
           <Reveal key={value.title} delay={i * 120} className="min-w-0">
             <SpotlightCard className="h-full p-8">
-              <span className="pointer-events-none absolute -right-2 -bottom-6 text-8xl font-semibold text-white/[0.04] transition-colors duration-500 group-hover:text-primary/10">0{i + 1}</span>
+              <span className="pointer-events-none absolute -right-2 -bottom-6 text-8xl font-semibold text-white/[0.04] transition-colors duration-500 group-hover:text-primary/10">
+                0{i + 1}
+              </span>
               <div className="mb-6 flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-600 text-black shadow-lg shadow-amber-500/20 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                 <value.icon className="size-6" />
               </div>

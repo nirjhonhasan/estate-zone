@@ -20,7 +20,10 @@ export default function AuthButtons() {
     <div className="flex items-center gap-3">
       <Link
         href="/login"
-        className={cn(buttonVariants({ variant: "ghost" }), "text-white hover:bg-white/10 hover:text-white")}
+        className={cn(
+          buttonVariants({ variant: "ghost" }),
+          "text-white hover:bg-white/10 hover:text-white",
+        )}
       >
         Sign in
       </Link>

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import PageSkeleton from "@/components/dashboard/shared/PageSkeleton";
 import NewPropertyContent from "@/components/dashboard/admin/properties/NewPropertyContent";
 
-export const metadata = { title: "Add property | Estate Zone" };
+export const metadata = { title: "Add property" };
 
 export default function NewPropertyPage() {
   return (

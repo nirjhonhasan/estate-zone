@@ -13,7 +13,7 @@ export default function RoleBadge({ role = "customer", className }) {
       className={cn(
         "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.2em]",
         colors[role] || colors.customer,
-        className
+        className,
       )}
     >
       {role}

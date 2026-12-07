@@ -13,9 +13,13 @@ export default function DetailsHeader({ property }) {
       {/* Path + back */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav className="flex min-w-0 items-center gap-2 text-xs text-white/50">
-          <Link href="/" className="transition-colors hover:text-primary">Home</Link>
+          <Link href="/" className="transition-colors hover:text-primary">
+            Home
+          </Link>
           <ChevronRight className="size-3 shrink-0" />
-          <Link href="/properties" className="transition-colors hover:text-primary">Properties</Link>
+          <Link href="/properties" className="transition-colors hover:text-primary">
+            Properties
+          </Link>
           <ChevronRight className="size-3 shrink-0" />
           <span className="truncate text-primary">{title}</span>
         </nav>
@@ -58,10 +62,14 @@ export default function DetailsHeader({ property }) {
 
         <div className="flex flex-wrap items-end gap-4 animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700 fill-mode-both lg:flex-col lg:items-end">
           <div className="lg:text-right">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">{purpose === "rent" ? "Monthly rent" : "Asking price"}</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">
+              {purpose === "rent" ? "Monthly rent" : "Asking price"}
+            </p>
             <p className="text-3xl font-semibold text-primary sm:text-4xl">
               {formatPrice(price)}
-              {purpose === "rent" && <span className="text-base font-normal text-white/50"> /month</span>}
+              {purpose === "rent" && (
+                <span className="text-base font-normal text-white/50"> /month</span>
+              )}
             </p>
           </div>
           <ShareButton title={title} />

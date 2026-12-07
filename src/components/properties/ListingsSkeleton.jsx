@@ -10,7 +10,7 @@ export default function ListingsSkeleton() {
           <Skeleton className="h-8 w-40 bg-white/5" />
           <Skeleton className="h-10 w-44 rounded-full bg-white/5" />
         </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div key={n} className="overflow-hidden rounded-3xl border border-white/10">
               <Skeleton className="aspect-[4/3] rounded-none bg-white/5" />

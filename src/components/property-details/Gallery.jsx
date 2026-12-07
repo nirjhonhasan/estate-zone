@@ -41,20 +41,46 @@ export default function Gallery({ images, title }) {
     <>
       {/* Phones: one photo with arrows */}
       <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:hidden">
-        <button onClick={() => setViewer(index)} className="absolute inset-0" aria-label="Open photo">
-          <Image src={images[index]} alt={title} fill unoptimized priority sizes="100vw" className="object-cover" />
+        <button
+          onClick={() => setViewer(index)}
+          className="absolute inset-0"
+          aria-label="Open photo"
+        >
+          <Image
+            src={images[index]}
+            alt={title}
+            fill
+            unoptimized
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
         </button>
         {count > 1 && (
           <>
-            <button onClick={() => setIndex(step(-1))} className={`${arrow} left-3`} aria-label="Previous photo">
+            <button
+              onClick={() => setIndex(step(-1))}
+              className={`${arrow} left-3`}
+              aria-label="Previous photo"
+            >
               <ChevronLeft className="size-5" />
             </button>
-            <button onClick={() => setIndex(step(1))} className={`${arrow} right-3`} aria-label="Next photo">
+            <button
+              onClick={() => setIndex(step(1))}
+              className={`${arrow} right-3`}
+              aria-label="Next photo"
+            >
               <ChevronRight className="size-5" />
             </button>
             <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
               {images.map((src, i) => (
-                <span key={src + i} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-5 bg-primary" : "w-1.5 bg-white/50")} />
+                <span
+                  key={src + i}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all",
+                    i === index ? "w-5 bg-primary" : "w-1.5 bg-white/50",
+                  )}
+                />
               ))}
             </div>
           </>
@@ -70,7 +96,7 @@ export default function Gallery({ images, title }) {
           "hidden h-[34rem] gap-3 md:grid md:grid-rows-2",
           side.length === 0 && "md:grid-cols-1",
           side.length > 0 && side.length < 3 && "md:grid-cols-3",
-          side.length >= 3 && "md:grid-cols-4"
+          side.length >= 3 && "md:grid-cols-4",
         )}
       >
         {[images[0], ...side].map((src, i) => {
@@ -84,7 +110,7 @@ export default function Gallery({ images, title }) {
                 i === 0 && "md:col-span-2 md:row-span-2",
                 i === 0 && side.length === 0 && "md:col-span-1",
                 isLast && i > 0 && side.length === 3 && "md:col-span-2",
-                side.length === 1 && i === 1 && "md:row-span-2"
+                side.length === 1 && i === 1 && "md:row-span-2",
               )}
               aria-label={`Open photo ${i + 1}`}
             >
@@ -126,7 +152,10 @@ export default function Gallery({ images, title }) {
           className="fixed inset-0 z-[60] flex flex-col bg-black/95 backdrop-blur-xl animate-in fade-in duration-300"
         >
           <div className="flex items-center justify-between p-4 text-sm text-white/70">
-            <span className="flex items-center gap-2"><Expand className="size-4 text-primary" />{viewer + 1} / {count}</span>
+            <span className="flex items-center gap-2">
+              <Expand className="size-4 text-primary" />
+              {viewer + 1} / {count}
+            </span>
             <button
               onClick={() => setViewer(null)}
               aria-label="Close"
@@ -137,13 +166,29 @@ export default function Gallery({ images, title }) {
           </div>
 
           <div className="relative min-h-0 flex-1">
-            <Image key={viewer} src={images[viewer]} alt={`${title} photo ${viewer + 1}`} fill unoptimized sizes="100vw" className="object-contain animate-in fade-in zoom-in-95 duration-300" />
+            <Image
+              key={viewer}
+              src={images[viewer]}
+              alt={`${title} photo ${viewer + 1}`}
+              fill
+              unoptimized
+              sizes="100vw"
+              className="object-contain animate-in fade-in zoom-in-95 duration-300"
+            />
             {count > 1 && (
               <>
-                <button onClick={() => setViewer(step(-1))} className={`${arrow} left-4`} aria-label="Previous photo">
+                <button
+                  onClick={() => setViewer(step(-1))}
+                  className={`${arrow} left-4`}
+                  aria-label="Previous photo"
+                >
                   <ChevronLeft className="size-5" />
                 </button>
-                <button onClick={() => setViewer(step(1))} className={`${arrow} right-4`} aria-label="Next photo">
+                <button
+                  onClick={() => setViewer(step(1))}
+                  className={`${arrow} right-4`}
+                  aria-label="Next photo"
+                >
                   <ChevronRight className="size-5" />
                 </button>
               </>
@@ -159,7 +204,9 @@ export default function Gallery({ images, title }) {
                 aria-label={`Show photo ${i + 1}`}
                 className={cn(
                   "relative size-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all",
-                  i === viewer ? "border-primary" : "border-transparent opacity-50 hover:opacity-100"
+                  i === viewer
+                    ? "border-primary"
+                    : "border-transparent opacity-50 hover:opacity-100",
                 )}
               >
                 <Image src={src} alt="" fill unoptimized sizes="64px" className="object-cover" />

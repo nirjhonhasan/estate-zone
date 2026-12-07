@@ -29,7 +29,7 @@ export default function Pagination({ filters, page, pages }) {
             "flex size-10 items-center justify-center rounded-full text-sm transition-colors",
             n === page
               ? "bg-primary font-semibold text-black"
-              : "border border-white/10 text-white/60 hover:border-primary hover:text-primary"
+              : "border border-white/10 text-white/60 hover:border-primary hover:text-primary",
           )}
         >
           {n}

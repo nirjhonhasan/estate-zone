@@ -7,23 +7,49 @@ export async function getAdminStats() {
 
   const bookings = db.collection("bookings");
 
-  const [totalUsers, admins, newThisWeek, properties, recent, pending, approved, paid, revenue, newMessages, subscribers] =
-    await Promise.all([
-      users.countDocuments(),
-      users.countDocuments({ role: "admin" }),
-      users.countDocuments({ createdAt: { $gte: weekAgo } }),
-      db.collection("properties").countDocuments(),
-      users.find().sort({ createdAt: -1 }).limit(6).toArray(),
-      bookings.countDocuments({ status: "pending" }),
-      bookings.countDocuments({ status: "approved" }),
-      bookings.countDocuments({ status: "paid" }),
-      db.collection("payments").aggregate([{ $group: { _id: null, total: { $sum: "$amount" } } }]).toArray(),
-      db.collection("contactMessages").countDocuments({ status: "new" }),
-      db.collection("newsletter").countDocuments(),
-    ]);
+  const [
+    totalUsers,
+    admins,
+    newThisWeek,
+    properties,
+    recent,
+    pending,
+    approved,
+    paid,
+    revenue,
+    newMessages,
+    subscribers,
+  ] = await Promise.all([
+    users.countDocuments(),
+    users.countDocuments({ role: "admin" }),
+    users.countDocuments({ createdAt: { $gte: weekAgo } }),
+    db.collection("properties").countDocuments(),
+    users.find().sort({ createdAt: -1 }).limit(6).toArray(),
+    bookings.countDocuments({ status: "pending" }),
+    bookings.countDocuments({ status: "approved" }),
+    bookings.countDocuments({ status: "paid" }),
+    // Revenue = money paid minus money refunded
+    db
+      .collection("payments")
+      .aggregate([
+        {
+          $group: {
+            _id: null,
+            total: { $sum: { $subtract: ["$amount", { $ifNull: ["$refunded", 0] }] } },
+          },
+        },
+      ])
+      .toArray(),
+    db.collection("contactMessages").countDocuments({ status: "new" }),
+    db.collection("newsletter").countDocuments(),
+  ]);
 
   // The 5 newest requests that wait for a decision
-  const pendingDocs = await bookings.find({ status: "pending" }).sort({ createdAt: -1 }).limit(5).toArray();
+  const pendingDocs = await bookings
+    .find({ status: "pending" })
+    .sort({ createdAt: -1 })
+    .limit(5)
+    .toArray();
   const pendingList = pendingDocs.map((b) => ({
     id: String(b._id),
     type: b.type,

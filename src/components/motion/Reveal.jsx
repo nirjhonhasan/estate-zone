@@ -26,7 +26,7 @@ export default function Reveal({ children, from = "up", delay = 0, className, as
           observer.disconnect(); // only animate once
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
@@ -38,8 +38,10 @@ export default function Reveal({ children, from = "up", delay = 0, className, as
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
         "transition-all duration-1000 ease-out motion-reduce:transition-none",
-        visible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : `opacity-0 ${hiddenStyles[from]}`,
-        className
+        visible
+          ? "translate-x-0 translate-y-0 scale-100 opacity-100"
+          : `opacity-0 ${hiddenStyles[from]}`,
+        className,
       )}
     >
       {children}

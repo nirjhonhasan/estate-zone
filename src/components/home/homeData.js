@@ -1,4 +1,13 @@
-import { BadgeCheck, CalendarCheck, CreditCard, Headset, KeyRound, Search, ShieldCheck, Wallet } from "lucide-react";
+import {
+  BadgeCheck,
+  CalendarCheck,
+  CreditCard,
+  Headset,
+  KeyRound,
+  Search,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
 
 // All the fixed text on the homepage. Edit it here.
 
@@ -24,9 +33,21 @@ export const categoryFallbacks = {
 
 // "Why choose us" cards
 export const features = [
-  { icon: BadgeCheck, title: "Verified listings", text: "Our team checks every home before it goes live. No fake ads." },
-  { icon: Wallet, title: "Clear prices", text: "The price you see is the price you pay. No hidden fees." },
-  { icon: CalendarCheck, title: "Easy visits", text: "Pick a day and time online. We confirm it for you." },
+  {
+    icon: BadgeCheck,
+    title: "Verified listings",
+    text: "Our team checks every home before it goes live. No fake ads.",
+  },
+  {
+    icon: Wallet,
+    title: "Clear prices",
+    text: "The price you see is the price you pay. No hidden fees.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Easy visits",
+    text: "Pick a day and time online. We confirm it for you.",
+  },
   { icon: Headset, title: "Real people", text: "Talk to a friendly expert any day of the week." },
 ];
 
@@ -41,12 +62,52 @@ export const steps = [
 
 // ⚠️ Sample reviews: replace them with real ones from your customers
 export const testimonials = [
-  { name: "Nusrat J.", place: "Gulshan, Dhaka", text: "We found our flat in one week. The visit was booked in two clicks.", rating: 5 },
-  { name: "Tanvir A.", place: "Agrabad, Chattogram", text: "Clear prices and quick answers. No running after brokers.", rating: 5 },
-  { name: "Farhana R.", place: "Zindabazar, Sylhet", text: "The team approved our rent request the same day. Very smooth.", rating: 5 },
-  { name: "Imran H.", place: "Uttara, Dhaka", text: "I loved seeing every step of my booking in the dashboard.", rating: 4 },
-  { name: "Sadia K.", place: "Bashundhara, Dhaka", text: "Photos matched the real home exactly. That is rare!", rating: 5 },
-  { name: "Rakib M.", place: "Narayanganj", text: "Bought land for our family home. Honest people, fair deal.", rating: 5 },
-  { name: "Mitu S.", place: "Dhanmondi, Dhaka", text: "Paying the booking money was easy and I got a receipt at once.", rating: 5 },
-  { name: "Arif C.", place: "Gazipur", text: "Great support on the phone. They answered every small question.", rating: 4 },
+  {
+    name: "Nusrat J.",
+    place: "Gulshan, Dhaka",
+    text: "We found our flat in one week. The visit was booked in two clicks.",
+    rating: 5,
+  },
+  {
+    name: "Tanvir A.",
+    place: "Agrabad, Chattogram",
+    text: "Clear prices and quick answers. No running after brokers.",
+    rating: 5,
+  },
+  {
+    name: "Farhana R.",
+    place: "Zindabazar, Sylhet",
+    text: "The team approved our rent request the same day. Very smooth.",
+    rating: 5,
+  },
+  {
+    name: "Imran H.",
+    place: "Uttara, Dhaka",
+    text: "I loved seeing every step of my booking in the dashboard.",
+    rating: 4,
+  },
+  {
+    name: "Sadia K.",
+    place: "Bashundhara, Dhaka",
+    text: "Photos matched the real home exactly. That is rare!",
+    rating: 5,
+  },
+  {
+    name: "Rakib M.",
+    place: "Narayanganj",
+    text: "Bought land for our family home. Honest people, fair deal.",
+    rating: 5,
+  },
+  {
+    name: "Mitu S.",
+    place: "Dhanmondi, Dhaka",
+    text: "Paying the booking money was easy and I got a receipt at once.",
+    rating: 5,
+  },
+  {
+    name: "Arif C.",
+    place: "Gazipur",
+    text: "Great support on the phone. They answered every small question.",
+    rating: 4,
+  },
 ];

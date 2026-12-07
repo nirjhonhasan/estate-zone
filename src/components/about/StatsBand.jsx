@@ -13,7 +13,9 @@ export default function StatsBand() {
             <p className="bg-gradient-to-b from-amber-200 to-amber-500 bg-clip-text text-4xl font-semibold text-transparent sm:text-5xl md:text-6xl">
               <CountUp to={stat.value} suffix={stat.suffix} />
             </p>
-            <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-white/50 sm:text-xs">{stat.label}</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.25em] text-white/50 sm:text-xs">
+              {stat.label}
+            </p>
           </Reveal>
         ))}
       </div>

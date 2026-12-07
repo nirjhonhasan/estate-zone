@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import FilterForm from "./FilterForm";
 
 // On phones and tablets the filters open in a side panel
@@ -21,7 +28,10 @@ export default function MobileFilters({ options, filters, activeCount }) {
         )}
       </SheetTrigger>
 
-      <SheetContent side="left" className="w-[88vw] max-w-sm overflow-y-auto border-white/10 bg-neutral-950 p-0">
+      <SheetContent
+        side="left"
+        className="w-[88vw] max-w-sm overflow-y-auto border-white/10 bg-neutral-950 p-0"
+      >
         <SheetHeader className="border-b border-white/10 p-5">
           <SheetTitle className="flex items-center gap-2 text-white">
             <SlidersHorizontal className="size-4 text-primary" />

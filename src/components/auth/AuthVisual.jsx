@@ -7,7 +7,14 @@ export default function AuthVisual({ image, quote, author }) {
   return (
     <div className="relative hidden overflow-hidden lg:block">
       {/* Photo with slow zoom */}
-      <Image src={image} alt="Luxury home" fill sizes="55vw" priority className="object-cover animate-ken-burns" />
+      <Image
+        src={image}
+        alt="Luxury home"
+        fill
+        sizes="55vw"
+        priority
+        className="object-cover animate-ken-burns"
+      />
 
       {/* Dark overlays */}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/50" />
@@ -17,8 +24,18 @@ export default function AuthVisual({ image, quote, author }) {
       <div className="absolute -inset-y-20 left-1/3 w-40 bg-gradient-to-r from-transparent via-white/10 to-transparent blur-2xl animate-light-sweep" />
 
       {/* Floating info cards */}
-      <FloatingCard icon={Home} value="1,200+" label="Premium properties" className="top-28 left-10" />
-      <FloatingCard icon={Star} value="4.9 / 5" label="Happy customers" className="top-56 right-10 [animation-delay:-3s]" />
+      <FloatingCard
+        icon={Home}
+        value="1,200+"
+        label="Premium properties"
+        className="top-28 left-10"
+      />
+      <FloatingCard
+        icon={Star}
+        value="4.9 / 5"
+        label="Happy customers"
+        className="top-56 right-10 [animation-delay:-3s]"
+      />
 
       {/* Quote at the bottom */}
       <div className="absolute inset-x-10 bottom-12 animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both delay-300">

@@ -7,7 +7,11 @@ const properties = () => db.collection("properties");
 
 // Featured homes first, then the newest ones (for the "Featured" section)
 export async function getFeaturedProperties(limit = 6) {
-  const docs = await properties().find().sort({ featured: -1, createdAt: -1, _id: -1 }).limit(limit).toArray();
+  const docs = await properties()
+    .find()
+    .sort({ featured: -1, createdAt: -1, _id: -1 })
+    .limit(limit)
+    .toArray();
   return docs.map(toCard);
 }
 
@@ -37,7 +41,9 @@ export async function getCategoryStats() {
 
 // The cities with the most homes (same shape as above)
 export async function getCityStats(limit = 5) {
-  const rows = await properties().aggregate([...groupWithCover("location.city"), { $limit: limit }]).toArray();
+  const rows = await properties()
+    .aggregate([...groupWithCover("location.city"), { $limit: limit }])
+    .toArray();
   return rows.map(({ _id, ...rest }) => ({ name: _id, ...rest }));
 }
 
@@ -49,5 +55,10 @@ export async function getHomeStats() {
     properties().distinct("location.city"),
     properties().distinct("category"),
   ]);
-  return { homes, forRent, cities: cities.filter(Boolean).length, types: types.filter(Boolean).length };
+  return {
+    homes,
+    forRent,
+    cities: cities.filter(Boolean).length,
+    types: types.filter(Boolean).length,
+  };
 }

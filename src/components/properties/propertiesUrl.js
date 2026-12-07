@@ -5,7 +5,17 @@ export function propertiesUrl(filters = {}, changes = {}) {
   const all = { ...filters, ...changes };
   const params = new URLSearchParams();
 
-  for (const key of ["q", "purpose", "category", "city", "minPrice", "maxPrice", "beds", "sort", "page"]) {
+  for (const key of [
+    "q",
+    "purpose",
+    "category",
+    "city",
+    "minPrice",
+    "maxPrice",
+    "beds",
+    "sort",
+    "page",
+  ]) {
     const value = all[key];
     if (value === undefined || value === null || value === "") continue;
     if (key === "sort" && value === "newest") continue;

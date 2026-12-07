@@ -15,7 +15,7 @@ export default function SpotlightCard({ children, className }) {
       onMouseMove={handleMove}
       className={cn(
         "group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-colors duration-500 hover:border-primary/30",
-        className
+        className,
       )}
     >
       {/* The light */}

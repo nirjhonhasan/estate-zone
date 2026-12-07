@@ -36,14 +36,17 @@ export async function createBooking(user, input = {}) {
   const date = String(input.date || "");
   const needsDate = type === "visit" || type === "rent";
   if (needsDate) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return fail("Please pick a date.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)))
+      return fail("Please pick a date.");
     if (date < today()) return fail("Please pick a date in the future.");
   }
 
   const time = String(input.time || "");
   if (type === "visit" && !VISIT_TIMES.includes(time)) return fail("Please pick a visit time.");
 
-  const message = String(input.message || "").trim().slice(0, 500);
+  const message = String(input.message || "")
+    .trim()
+    .slice(0, 500);
 
   // One open request of each type per property is enough
   const existing = await bookings().findOne({
@@ -57,7 +60,7 @@ export async function createBooking(user, input = {}) {
   const booking = {
     type,
     status: "pending",
-    property: { id: property.id, title: property.title },
+    property: { id: property.id, title: property.title, purpose: property.purpose },
     user: { id: user.id, name: user.name, email: user.email },
     phone,
     date: needsDate ? date : null,

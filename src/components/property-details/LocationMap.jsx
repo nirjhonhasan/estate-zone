@@ -21,7 +21,9 @@ export default function LocationMap({ area, city }) {
           <span className="truncate">{place}</span>
         </div>
       </div>
-      <p className="mt-3 text-xs text-white/40">The map shows the area. We share the exact address after you book a visit.</p>
+      <p className="mt-3 text-xs text-white/40">
+        The map shows the area. We share the exact address after you book a visit.
+      </p>
     </section>
   );
 }

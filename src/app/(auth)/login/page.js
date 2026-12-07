@@ -6,7 +6,7 @@ import OrDivider from "@/components/auth/OrDivider";
 import LoginForm from "@/components/auth/LoginForm";
 
 export const metadata = {
-  title: "Sign in | Estate Zone",
+  title: "Sign in",
 };
 
 export default function LoginPage() {

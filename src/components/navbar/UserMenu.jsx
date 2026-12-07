@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, User } from "lucide-react";
 import {
   DropdownMenu,
@@ -11,7 +10,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useRouter } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
+import { authChanged } from "@/lib/actions/authChanged";
+import { clearClientToken } from "@/lib/token/clientToken";
 import UserAvatar from "@/components/user/UserAvatar";
 import RoleBadge from "@/components/user/RoleBadge";
 import UserButton from "./UserButton";
@@ -30,8 +32,9 @@ export default function UserMenu({ user }) {
 
   async function handleSignOut() {
     await signOut();
+    clearClientToken(); // forget the API token too
+    await authChanged(); // forget pages remembered while signed in
     router.push("/");
-    router.refresh();
   }
 
   return (

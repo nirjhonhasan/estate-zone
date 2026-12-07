@@ -3,7 +3,7 @@ import ProfileContent from "@/components/profile/ProfileContent";
 import ProfileSkeleton from "@/components/profile/ProfileSkeleton";
 
 export const metadata = {
-  title: "My Profile | Estate Zone",
+  title: "My Profile",
 };
 
 export default function ProfilePage() {

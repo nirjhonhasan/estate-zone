@@ -13,10 +13,10 @@ export const linkGroups = [
   {
     title: "Property types",
     links: [
-      { label: "Apartments", href: "/properties?type=apartment" },
-      { label: "Houses", href: "/properties?type=house" },
-      { label: "Villas", href: "/properties?type=villa" },
-      { label: "Land", href: "/properties?type=land" },
+      { label: "Apartments", href: "/properties?category=apartment" },
+      { label: "Houses", href: "/properties?category=house" },
+      { label: "Villas", href: "/properties?category=villa" },
+      { label: "Land", href: "/properties?category=land" },
     ],
   },
   {

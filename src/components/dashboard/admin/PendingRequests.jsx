@@ -10,9 +10,14 @@ export default function PendingRequests({ items, total }) {
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="font-medium">Needs your answer</h2>
-          <p className="text-xs text-muted-foreground">{total} pending request{total === 1 ? "" : "s"}</p>
+          <p className="text-xs text-muted-foreground">
+            {total} pending request{total === 1 ? "" : "s"}
+          </p>
         </div>
-        <Link href="/dashboard/bookings" className="flex items-center gap-1 text-xs text-primary hover:underline">
+        <Link
+          href="/dashboard/bookings"
+          className="flex items-center gap-1 text-xs text-primary hover:underline"
+        >
           Open bookings <ArrowRight className="size-3.5" />
         </Link>
       </div>
@@ -27,7 +32,9 @@ export default function PendingRequests({ items, total }) {
             <li key={b.id} className="flex items-center justify-between gap-3 py-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{b.property?.title}</p>
-                <p className="text-xs text-muted-foreground">{b.user?.name} · {formatDate(b.createdAt)}</p>
+                <p className="text-xs text-muted-foreground">
+                  {b.user?.name} · {formatDate(b.createdAt)}
+                </p>
               </div>
               <TypeBadge type={b.type} />
             </li>

@@ -1,6 +1,11 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins";
 import { client, db } from "./db";
+
+// Our site's address. JWTs say "made by / made for" this address,
+// and estate-server checks both before trusting a token.
+const siteUrl = process.env.BETTER_AUTH_URL || "http://localhost:3000";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -26,4 +31,23 @@ export const auth = betterAuth({
       },
     },
   },
+  plugins: [
+    // JWTs for estate-server (Express API).
+    // GET /api/auth/token -> a short-lived token for the signed-in user
+    // GET /api/auth/jwks  -> public keys the server uses to check tokens (keys are saved in the "jwks" collection)
+    jwt({
+      jwt: {
+        issuer: siteUrl,
+        audience: siteUrl,
+        expirationTime: "15m",
+        // What the API can read from the token (never put secrets here: anyone can decode a JWT)
+        definePayload: ({ user }) => ({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role || "customer",
+        }),
+      },
+    }),
+  ],
 });

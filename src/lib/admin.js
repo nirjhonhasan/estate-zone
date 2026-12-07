@@ -10,7 +10,10 @@ const iso = (date) => (date ? new Date(date).toISOString() : null);
 export async function getAllUsers() {
   const [users, counts] = await Promise.all([
     db.collection("user").find().sort({ createdAt: -1 }).toArray(),
-    db.collection("bookings").aggregate([{ $group: { _id: "$user.id", count: { $sum: 1 } } }]).toArray(),
+    db
+      .collection("bookings")
+      .aggregate([{ $group: { _id: "$user.id", count: { $sum: 1 } } }])
+      .toArray(),
   ]);
   const bookingsByUser = Object.fromEntries(counts.map((c) => [c._id, c.count]));
 
@@ -57,7 +60,11 @@ export async function getAllBookings() {
 // Messages from the contact page
 export async function getAllMessages() {
   const docs = await db.collection("contactMessages").find().sort({ createdAt: -1 }).toArray();
-  return docs.map(({ _id, createdAt, ...rest }) => ({ ...rest, id: String(_id), createdAt: iso(createdAt) }));
+  return docs.map(({ _id, createdAt, ...rest }) => ({
+    ...rest,
+    id: String(_id),
+    createdAt: iso(createdAt),
+  }));
 }
 
 // Newsletter emails

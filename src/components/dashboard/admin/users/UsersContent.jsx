@@ -10,7 +10,11 @@ export default async function UsersContent() {
 
   return (
     <>
-      <PageHeader eyebrow="Admin panel" title="Users" subtitle="See every account and decide who is an admin." />
+      <PageHeader
+        eyebrow="Admin panel"
+        title="Users"
+        subtitle="See every account and decide who is an admin."
+      />
       <UsersTable users={users} currentUserId={admin.id} />
     </>
   );

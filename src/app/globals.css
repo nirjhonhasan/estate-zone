@@ -156,45 +156,140 @@
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* Soft ring growing out of a dot ("live" badge) */
   --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* Colors drifting slowly through a gradient (contact page call banner) */
+  --animate-gradient-x: gradient-x 8s ease-in-out infinite;
+  /* Phone shaking like it's ringing */
+  --animate-ring: ring 2.5s ease-in-out infinite;
+
+  @keyframes gradient-x {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes ring {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0);
+    }
+    5%,
+    15%,
+    25% {
+      transform: rotate(-14deg);
+    }
+    10%,
+    20%,
+    30% {
+      transform: rotate(14deg);
+    }
+  }
 
   @keyframes rise {
-    from { transform: translateY(110%); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    from {
+      transform: translateY(110%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
   }
 
   @keyframes swing {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
   }
 
   @keyframes scroll-line {
-    from { transform: translateY(-100%); }
-    to { transform: translateY(200%); }
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(200%);
+    }
   }
 
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
   @keyframes ken-burns {
-    from { transform: scale(1) translate(0, 0); }
-    to { transform: scale(1.15) translate(-2%, -2%); }
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.15) translate(-2%, -2%);
+    }
   }
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
   }
   @keyframes orb {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(60px, -40px) scale(1.2); }
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(60px, -40px) scale(1.2);
+    }
   }
   @keyframes shine {
-    0% { transform: translateX(-150%) skewX(-20deg); }
-    60%, 100% { transform: translateX(250%) skewX(-20deg); }
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    60%,
+    100% {
+      transform: translateX(250%) skewX(-20deg);
+    }
   }
   @keyframes light-sweep {
-    0%, 100% { transform: translateX(-60%) rotate(12deg); opacity: 0; }
-    50% { transform: translateX(60%) rotate(12deg); opacity: 1; }
+    0%,
+    100% {
+      transform: translateX(-60%) rotate(12deg);
+      opacity: 0;
+    }
+    50% {
+      transform: translateX(60%) rotate(12deg);
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- FAQ answers open smoothly (contact page) ---------- */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.45s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
   }
 }
 

@@ -16,9 +16,13 @@ export default function PriceRange({ min, max, defaultMin, defaultMax }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-2 text-sm">
-        <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-white">{shortPrice(value[0])}</span>
+        <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-white">
+          {shortPrice(value[0])}
+        </span>
         <span className="h-px flex-1 bg-white/10" />
-        <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-white">{shortPrice(value[1])}</span>
+        <span className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-white">
+          {shortPrice(value[1])}
+        </span>
       </div>
 
       <Slider

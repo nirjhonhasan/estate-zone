@@ -8,7 +8,9 @@ export function formatPrice(price) {
 // 8500000 -> "৳ 85 Lakh", 25000000 -> "৳ 2.5 Cr"
 export function shortPrice(price) {
   const n = Number(price || 0);
-  const round = (x) => Number(x.toFixed(1)).toString();
+  // Cut (don't round) to 2 decimals, so money is never shown bigger than it is:
+  // 9,99,999 -> "9.99 Lakh" (not "10 Lakh")
+  const round = (x) => (Math.floor(x * 100 + 1e-9) / 100).toString();
   if (n >= 10000000) return `৳ ${round(n / 10000000)} Cr`;
   if (n >= 100000) return `৳ ${round(n / 100000)} Lakh`;
   if (n >= 1000) return `৳ ${round(n / 1000)}K`;

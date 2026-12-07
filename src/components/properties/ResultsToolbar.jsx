@@ -11,10 +11,13 @@ export default function ResultsToolbar({ result, filters, options, activeCount }
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 className="text-2xl font-light text-white">
-          <span className="text-primary">{result.total}</span> {result.total === 1 ? "home" : "homes"} found
+          <span className="text-primary">{result.total}</span>{" "}
+          {result.total === 1 ? "home" : "homes"} found
         </h2>
         {result.total > 0 && (
-          <p className="mt-1 text-xs text-white/40">Showing {from}–{to}</p>
+          <p className="mt-1 text-xs text-white/40">
+            Showing {from}–{to}
+          </p>
         )}
       </div>
 

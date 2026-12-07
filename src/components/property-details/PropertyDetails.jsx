@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getPropertyById, getSimilarProperties } from "@/lib/properties";
+import { getSimilarProperties } from "@/lib/properties";
+import { fetchPropertyDetails } from "@/lib/propertyApi";
 import { getSession } from "@/lib/session";
-import { today } from "@/lib/bookings";
+import { getUserBookings, today } from "@/lib/bookings";
+import { needsPayment } from "@/lib/bookingOptions";
 import DetailsHeader from "./DetailsHeader";
 import Gallery from "./Gallery";
 import KeyFacts from "./KeyFacts";
@@ -20,11 +22,17 @@ export default async function PropertyDetails({ params }) {
   const { id } = await params;
   await connection(); // fresh data on every visit
 
-  const property = await getPropertyById(id);
+  // From estate-server, with the signed-in user's JWT (see lib/token/serverToken.js)
+  const property = await fetchPropertyDetails(id);
   if (!property) notFound();
 
   const [session, similar] = await Promise.all([getSession(), getSimilarProperties(property)]);
   const user = session ? { name: session.user.name } : null;
+
+  // The customer's approved request for this home that still needs paying (shows "Pay now")
+  const myBookings = session ? await getUserBookings(session.user.id) : [];
+  const due = myBookings.find((b) => b.property.id === property.id && needsPayment(b));
+  const toPay = due ? { id: due.id, type: due.type, amount: due.amount } : null;
 
   return (
     <>
@@ -39,7 +47,9 @@ export default async function PropertyDetails({ params }) {
           {property.description && (
             <section>
               <SectionTitle label="Overview">About this property</SectionTitle>
-              <p className="max-w-3xl leading-relaxed whitespace-pre-line text-white/65">{property.description}</p>
+              <p className="max-w-3xl leading-relaxed whitespace-pre-line text-white/65">
+                {property.description}
+              </p>
             </section>
           )}
 
@@ -51,14 +61,14 @@ export default async function PropertyDetails({ params }) {
         {/* Right: booking (stays in view while scrolling) */}
         <aside>
           <div className="space-y-4 lg:sticky lg:top-24">
-            <BookingPanel property={property} user={user} minDate={today()} />
+            <BookingPanel property={property} user={user} minDate={today()} toPay={toPay} />
             <AgentCard />
           </div>
         </aside>
       </div>
 
       <SimilarProperties items={similar} />
-      <MobileBookingBar property={property} />
+      <MobileBookingBar property={property} toPay={toPay} />
     </>
   );
 }

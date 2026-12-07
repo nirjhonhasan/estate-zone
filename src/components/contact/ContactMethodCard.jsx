@@ -1,7 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
 
 // One clickable card: phone, email or website
-export default function ContactMethodCard({ icon: Icon, label, value, href, action, className = "" }) {
+export default function ContactMethodCard({
+  icon: Icon,
+  label,
+  value,
+  href,
+  action,
+  className = "",
+}) {
   const isExternal = href.startsWith("http");
 
   return (

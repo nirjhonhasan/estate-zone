@@ -13,7 +13,9 @@ export default function MarqueeBand() {
           <div key={i} className="flex items-center">
             <span
               className={`px-8 text-5xl font-light uppercase tracking-tight md:text-7xl ${
-                i % 2 === 0 ? "text-white/90" : "text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.35)]"
+                i % 2 === 0
+                  ? "text-white/90"
+                  : "text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.35)]"
               }`}
             >
               {word}

@@ -2,12 +2,13 @@ import { Suspense } from "react";
 import PageSkeleton from "@/components/dashboard/shared/PageSkeleton";
 import PaymentContent from "@/components/dashboard/customer/payment/PaymentContent";
 
-export const metadata = { title: "Payment | Estate Zone" };
+export const metadata = { title: "Payment" };
 
-export default function PaymentPage({ params }) {
+// ?payment_intent=pi_... -> just paid with the card form (checked with Stripe)
+export default function PaymentPage({ params, searchParams }) {
   return (
     <Suspense fallback={<PageSkeleton />}>
-      <PaymentContent params={params} />
+      <PaymentContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

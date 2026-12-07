@@ -11,7 +11,11 @@ export default async function MessagesContent() {
 
   return (
     <>
-      <PageHeader eyebrow="Admin panel" title="Messages" subtitle="What people sent from the contact page, and newsletter sign-ups." />
+      <PageHeader
+        eyebrow="Admin panel"
+        title="Messages"
+        subtitle="What people sent from the contact page, and newsletter sign-ups."
+      />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <MessageList messages={messages} />
         <SubscriberList subscribers={subscribers} />

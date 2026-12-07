@@ -38,18 +38,19 @@ export default function StorySection() {
         <Reveal>
           <p className="text-xs uppercase tracking-[0.35em] text-primary">Our story</p>
           <h2 className="mt-4 text-4xl font-light leading-tight text-white md:text-5xl">
-            It started with one simple idea: <span className="text-primary">home should feel right.</span>
+            It started with one simple idea:{" "}
+            <span className="text-primary">home should feel right.</span>
           </h2>
         </Reveal>
         <Reveal delay={150}>
           <p className="mt-6 leading-relaxed text-white/60">
-            Finding a home used to mean endless calls, unclear prices and listings that looked nothing like
-            the real thing. We built Estate Zone to change that, with honest listings, real photos and people
-            who actually care.
+            Finding a home used to mean endless calls, unclear prices and listings that looked
+            nothing like the real thing. We built Estate Zone to change that, with honest listings,
+            real photos and people who actually care.
           </p>
           <p className="mt-4 leading-relaxed text-white/60">
-            Today we help families, students and investors find places they love, and help owners find
-            people who will love their property as much as they do.
+            Today we help families, students and investors find places they love, and help owners
+            find people who will love their property as much as they do.
           </p>
         </Reveal>
         <Reveal delay={300}>

@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { ShieldCheck, UserRound } from "lucide-react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import UserAvatar from "@/components/user/UserAvatar";
 import RoleBadge from "@/components/user/RoleBadge";
 import { formatDate } from "@/lib/format";
@@ -21,13 +28,17 @@ export default function UsersTable({ users, currentUserId }) {
   const shown = users.filter(
     (u) =>
       (role === "all" || u.role === role) &&
-      (u.name.toLowerCase().includes(text) || u.email.toLowerCase().includes(text))
+      (u.name.toLowerCase().includes(text) || u.email.toLowerCase().includes(text)),
   );
 
   const tabs = [
     { label: "All", value: "all", count: users.length },
     { label: "Admins", value: "admin", count: users.filter((u) => u.role === "admin").length },
-    { label: "Customers", value: "customer", count: users.filter((u) => u.role !== "admin").length },
+    {
+      label: "Customers",
+      value: "customer",
+      count: users.filter((u) => u.role !== "admin").length,
+    },
   ];
 
   return (
@@ -67,9 +78,13 @@ export default function UsersTable({ users, currentUserId }) {
                     </div>
                   </div>
                 </TableCell>
-                <TableCell><RoleBadge role={user.role} /></TableCell>
+                <TableCell>
+                  <RoleBadge role={user.role} />
+                </TableCell>
                 <TableCell className="hidden md:table-cell">{user.bookings}</TableCell>
-                <TableCell className="hidden text-muted-foreground md:table-cell">{formatDate(user.createdAt)}</TableCell>
+                <TableCell className="hidden text-muted-foreground md:table-cell">
+                  {formatDate(user.createdAt)}
+                </TableCell>
                 <TableCell className="text-right">
                   {isMe ? (
                     <span className="text-xs text-muted-foreground">-</span>

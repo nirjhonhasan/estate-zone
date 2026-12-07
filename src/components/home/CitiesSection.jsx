@@ -7,6 +7,7 @@ import { getCityStats } from "@/lib/home";
 import { propertiesUrl } from "@/components/properties/propertiesUrl";
 import { cn } from "@/lib/utils";
 import SectionHeading from "./SectionHeading";
+import Container from "@/components/layout/Container";
 
 // Bento grid of the cities with the most homes (from the database).
 // The first city gets the big tile.
@@ -16,11 +17,15 @@ export default async function CitiesSection() {
   if (cities.length === 0) return null;
 
   return (
-    <section className="w-full px-4 py-24 sm:px-6 md:py-32 lg:px-12">
+    <Container as="section" className="py-24 md:py-32">
       <SectionHeading
         center
         eyebrow="Explore by city"
-        title={<>Homes in the places <span className="text-primary">you love</span></>}
+        title={
+          <>
+            Homes in the places <span className="text-primary">you love</span>
+          </>
+        }
         text="From busy city streets to quiet green hills."
       />
 
@@ -57,7 +62,14 @@ export default async function CitiesSection() {
                 <p className="flex items-center gap-1.5 text-xs uppercase tracking-[0.25em] text-primary">
                   <MapPin className="size-3.5" /> Bangladesh
                 </p>
-                <h3 className={cn("mt-2 font-light text-white", i === 0 ? "text-4xl md:text-5xl" : "text-2xl")}>{city.name}</h3>
+                <h3
+                  className={cn(
+                    "mt-2 font-light text-white",
+                    i === 0 ? "text-4xl md:text-5xl" : "text-2xl",
+                  )}
+                >
+                  {city.name}
+                </h3>
                 {/* "Explore" slides in from the left on hover */}
                 <span className="mt-3 flex items-center gap-2 text-sm text-white/70 transition-all duration-500 sm:-translate-x-3 sm:opacity-0 sm:group-hover:translate-x-0 sm:group-hover:opacity-100">
                   Explore homes <ArrowRight className="size-4 text-primary" />
@@ -67,6 +79,6 @@ export default async function CitiesSection() {
           </Reveal>
         ))}
       </div>
-    </section>
+    </Container>
   );
 }

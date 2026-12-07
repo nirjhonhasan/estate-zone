@@ -7,7 +7,7 @@ import ProcessSection from "@/components/about/ProcessSection";
 import AboutCTA from "@/components/about/AboutCTA";
 
 export const metadata = {
-  title: "About Us | Estate Zone",
+  title: "About Us",
   description: "Who we are, what we believe in and how we help you find a home.",
 };
 

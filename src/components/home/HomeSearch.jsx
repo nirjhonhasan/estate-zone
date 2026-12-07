@@ -41,7 +41,7 @@ export default function HomeSearch() {
             aria-pressed={purpose === tab.value}
             className={cn(
               "relative z-10 rounded-xl py-2 text-sm font-medium transition-colors duration-300",
-              purpose === tab.value ? "text-black" : "text-white/60 hover:text-white"
+              purpose === tab.value ? "text-black" : "text-white/60 hover:text-white",
             )}
           >
             {tab.label}

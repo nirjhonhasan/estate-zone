@@ -39,8 +39,14 @@ export const values = [
 export const steps = [
   { title: "Tell us your dream", text: "Share your budget, area and what home means to you." },
   { title: "Explore hand-picked homes", text: "We shortlist places that truly match your needs." },
-  { title: "Visit with an expert", text: "Book a tour and ask anything. We are with you all the way." },
-  { title: "Move in with a smile", text: "We handle the paperwork so you can start your new chapter." },
+  {
+    title: "Visit with an expert",
+    text: "Book a tour and ask anything. We are with you all the way.",
+  },
+  {
+    title: "Move in with a smile",
+    text: "We handle the paperwork so you can start your new chapter.",
+  },
 ];
 
 export const marqueeWords = ["Trust", "Comfort", "Luxury", "Transparency", "Community", "Home"];

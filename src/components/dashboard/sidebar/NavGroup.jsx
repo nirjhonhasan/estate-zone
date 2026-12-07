@@ -18,7 +18,9 @@ export default function NavGroup({ title, items }) {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.25em]">{title}</SidebarGroupLabel>
+      <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.25em]">
+        {title}
+      </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => (
@@ -31,7 +33,10 @@ export default function NavGroup({ title, items }) {
                 </SidebarMenuButton>
               ) : (
                 <SidebarMenuButton
-                  isActive={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`))}
+                  isActive={
+                    pathname === item.href ||
+                    (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`))
+                  }
                   tooltip={item.label}
                   render={<Link href={item.href} />}
                   className="data-active:bg-primary/15 data-active:text-primary"

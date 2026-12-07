@@ -52,7 +52,11 @@ export default function NewsletterForm() {
           disabled={loading}
           className="flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-black transition-all hover:bg-amber-300 disabled:opacity-60 sm:px-5"
         >
-          {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4 sm:hidden" />}
+          {loading ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <ArrowRight className="size-4 sm:hidden" />
+          )}
           <span className="hidden sm:inline">Subscribe</span>
         </button>
       </div>

@@ -41,8 +41,8 @@ export default function EmptyListings() {
           New homes are <span className="text-primary">on the way</span>
         </h2>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/55">
-          We&apos;re hand-picking the first properties right now. Check back soon,
-          or tell us what you&apos;re looking for and we&apos;ll find it for you.
+          We&apos;re hand-picking the first properties right now. Check back soon, or tell us what
+          you&apos;re looking for and we&apos;ll find it for you.
         </p>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

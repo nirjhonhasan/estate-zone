@@ -8,7 +8,7 @@ import NavSkeleton from "@/components/dashboard/sidebar/NavSkeleton";
 import DashboardTopbar from "@/components/dashboard/DashboardTopbar";
 
 export const metadata = {
-  title: "Dashboard | Estate Zone",
+  title: "Dashboard",
 };
 
 // Every /dashboard page: sidebar on the left, page on the right

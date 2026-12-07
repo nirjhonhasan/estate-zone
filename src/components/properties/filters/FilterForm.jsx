@@ -69,7 +69,9 @@ export default function FilterForm({ options, filters, onApplied }) {
         >
           <option value="">All locations</option>
           {options.cities.map((city) => (
-            <option key={city} value={city}>{city}</option>
+            <option key={city} value={city}>
+              {city}
+            </option>
           ))}
         </select>
       </FilterSection>
@@ -84,7 +86,11 @@ export default function FilterForm({ options, filters, onApplied }) {
       </FilterSection>
 
       <FilterSection title="Bedrooms">
-        <ChoiceChips name="beds" options={bedOptions} defaultValue={filters.beds ? String(filters.beds) : ""} />
+        <ChoiceChips
+          name="beds"
+          options={bedOptions}
+          defaultValue={filters.beds ? String(filters.beds) : ""}
+        />
       </FilterSection>
 
       {/* Buttons */}
@@ -94,7 +100,11 @@ export default function FilterForm({ options, filters, onApplied }) {
           disabled={isPending}
           className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-black transition-colors hover:bg-amber-300 disabled:opacity-70"
         >
-          {isPending ? <Loader2 className="size-4 animate-spin" /> : <SlidersHorizontal className="size-4" />}
+          {isPending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <SlidersHorizontal className="size-4" />
+          )}
           Apply filters
         </button>
         <Link

@@ -28,7 +28,12 @@ export default async function Listings({ searchParams }) {
       <FilterSidebar options={options} filters={filters} />
 
       <div className="min-w-0">
-        <ResultsToolbar result={result} filters={filters} options={options} activeCount={chips.length} />
+        <ResultsToolbar
+          result={result}
+          filters={filters}
+          options={options}
+          activeCount={chips.length}
+        />
         <ActiveFilters filters={filters} chips={chips} />
 
         {result.total === 0 ? (

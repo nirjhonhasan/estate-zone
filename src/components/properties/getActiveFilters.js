@@ -6,7 +6,11 @@ export function getActiveFilters(filters) {
   const chips = [];
 
   if (filters.q) chips.push({ label: `"${filters.q}"`, remove: { q: "" } });
-  if (filters.purpose) chips.push({ label: filters.purpose === "rent" ? "For rent" : "For sale", remove: { purpose: "" } });
+  if (filters.purpose)
+    chips.push({
+      label: filters.purpose === "rent" ? "For rent" : "For sale",
+      remove: { purpose: "" },
+    });
   if (filters.category) chips.push({ label: filters.category, remove: { category: "" } });
   if (filters.city) chips.push({ label: filters.city, remove: { city: "" } });
   if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {

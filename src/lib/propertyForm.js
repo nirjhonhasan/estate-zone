@@ -3,7 +3,10 @@ import { CATEGORIES, FACINGS, FURNISHING } from "@/lib/propertyOptions";
 // Checks the "Add / Edit property" form and turns it into a database document.
 // Returns { property } or { error }.
 export function parsePropertyForm(data = {}) {
-  const text = (key, max = 200) => String(data[key] ?? "").trim().slice(0, max);
+  const text = (key, max = 200) =>
+    String(data[key] ?? "")
+      .trim()
+      .slice(0, max);
   const number = (key) => {
     const value = text(key);
     if (value === "") return undefined;
@@ -33,7 +36,8 @@ export function parsePropertyForm(data = {}) {
   if (!CATEGORIES.includes(category)) return { error: "Pick a category." };
   if (!city) return { error: "Please enter the city." };
   if (images.length === 0) return { error: "Add at least one image link." };
-  if (images.some((url) => !/^https:\/\/\S+$/.test(url))) return { error: "Image links must start with https://" };
+  if (images.some((url) => !/^https:\/\/\S+$/.test(url)))
+    return { error: "Image links must start with https://" };
 
   const property = {
     title,

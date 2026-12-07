@@ -4,11 +4,12 @@ import Reveal from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import SectionHeading from "./SectionHeading";
 import { features } from "./homeData";
+import Container from "@/components/layout/Container";
 
 // "Why choose us": photo pair with a floating badge + 4 glowing cards
 export default function WhySection() {
   return (
-    <section className="w-full px-4 py-24 sm:px-6 md:py-32 lg:px-12">
+    <Container as="section" className="py-24 md:py-32">
       <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
         {/* Photos */}
         <Reveal from="left" className="relative mx-auto w-full max-w-xl">
@@ -48,7 +49,12 @@ export default function WhySection() {
           <SectionHeading
             className="!mb-10"
             eyebrow="Why Estate Zone"
-            title={<>Buying a home should feel <span className="text-primary">exciting, not stressful</span></>}
+            title={
+              <>
+                Buying a home should feel{" "}
+                <span className="text-primary">exciting, not stressful</span>
+              </>
+            }
             text="We handle the hard parts so you can focus on the fun part: picturing your new life."
           />
 
@@ -67,6 +73,6 @@ export default function WhySection() {
           </div>
         </div>
       </div>
-    </section>
+    </Container>
   );
 }

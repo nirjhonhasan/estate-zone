@@ -128,7 +128,16 @@ export async function getFilterOptions() {
     properties().distinct("category"),
     properties().distinct("location.city"),
     properties()
-      .aggregate([{ $group: { _id: null, min: { $min: "$price" }, max: { $max: "$price" }, count: { $sum: 1 } } }])
+      .aggregate([
+        {
+          $group: {
+            _id: null,
+            min: { $min: "$price" },
+            max: { $max: "$price" },
+            count: { $sum: 1 },
+          },
+        },
+      ])
       .toArray(),
   ]);
 
@@ -142,7 +151,7 @@ export async function getFilterOptions() {
 }
 
 // Every field of one property (for the details page and the API)
-function toDetails(doc) {
+export function toDetails(doc) {
   return {
     ...toCard(doc),
     description: doc.description || "",
@@ -178,7 +187,11 @@ export async function getSimilarProperties(property, limit = 4) {
 
 // Cover photos for a list of property ids -> { id: imageUrl }
 export async function getCoverImages(ids) {
-  const objectIds = [...new Set(ids)].filter((id) => ObjectId.isValid(id)).map((id) => new ObjectId(id));
-  const docs = await properties().find({ _id: { $in: objectIds } }, { projection: { images: 1 } }).toArray();
+  const objectIds = [...new Set(ids)]
+    .filter((id) => ObjectId.isValid(id))
+    .map((id) => new ObjectId(id));
+  const docs = await properties()
+    .find({ _id: { $in: objectIds } }, { projection: { images: 1 } })
+    .toArray();
   return Object.fromEntries(docs.map((d) => [String(d._id), d.images?.[0] ?? null]));
 }

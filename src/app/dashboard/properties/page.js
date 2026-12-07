@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import PageSkeleton from "@/components/dashboard/shared/PageSkeleton";
 import PropertiesContent from "@/components/dashboard/admin/properties/PropertiesContent";
 
-export const metadata = { title: "Manage properties | Estate Zone" };
+export const metadata = { title: "Manage properties" };
 
 export default function AdminPropertiesPage() {
   return (

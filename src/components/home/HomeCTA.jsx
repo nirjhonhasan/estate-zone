@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building, Search } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import Container from "@/components/layout/Container";
 
 const cards = [
   {
@@ -25,7 +26,7 @@ const cards = [
 // Two big photo cards at the end of the page
 export default function HomeCTA() {
   return (
-    <section className="grid w-full grid-cols-1 gap-6 px-4 pb-24 sm:px-6 lg:grid-cols-2 lg:px-12">
+    <Container as="section" className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-2">
       {cards.map(({ icon: Icon, eyebrow, title, button, href, image }, i) => (
         <Reveal key={href} from="scale" delay={i * 150}>
           <Link
@@ -46,7 +47,9 @@ export default function HomeCTA() {
                 <Icon className="size-5" />
               </span>
               <p className="mt-6 text-xs uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
-              <h2 className="mt-3 max-w-md text-3xl leading-tight font-light text-white md:text-4xl">{title}</h2>
+              <h2 className="mt-3 max-w-md text-3xl leading-tight font-light text-white md:text-4xl">
+                {title}
+              </h2>
               <span className="mt-6 inline-flex items-center gap-2 border-b border-primary/50 pb-1 text-sm text-white transition-colors group-hover:text-primary">
                 {button}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -55,6 +58,6 @@ export default function HomeCTA() {
           </Link>
         </Reveal>
       ))}
-    </section>
+    </Container>
   );
 }

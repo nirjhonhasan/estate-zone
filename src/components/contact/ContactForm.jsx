@@ -59,12 +59,23 @@ export default function ContactForm() {
       <FieldGroup className="gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor="name" className={label}>Your name</FieldLabel>
+            <FieldLabel htmlFor="name" className={label}>
+              Your name
+            </FieldLabel>
             <IconInput icon={User} id="name" name="name" placeholder="John Doe" required />
           </Field>
           <Field>
-            <FieldLabel htmlFor="email" className={label}>Email</FieldLabel>
-            <IconInput icon={Mail} id="email" name="email" type="email" placeholder="you@example.com" required />
+            <FieldLabel htmlFor="email" className={label}>
+              Email
+            </FieldLabel>
+            <IconInput
+              icon={Mail}
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
           </Field>
         </div>
 
@@ -72,7 +83,13 @@ export default function ContactForm() {
           <FieldLabel htmlFor="phone" className={label}>
             Phone <span className="normal-case tracking-normal text-white/30">(optional)</span>
           </FieldLabel>
-          <IconInput icon={Phone} id="phone" name="phone" type="tel" placeholder="+880 1XXX-XXXXXX" />
+          <IconInput
+            icon={Phone}
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="+880 1XXX-XXXXXX"
+          />
         </Field>
 
         <Field>
@@ -81,7 +98,9 @@ export default function ContactForm() {
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="message" className={label}>Message</FieldLabel>
+          <FieldLabel htmlFor="message" className={label}>
+            Message
+          </FieldLabel>
           <Textarea
             id="message"
             name="message"

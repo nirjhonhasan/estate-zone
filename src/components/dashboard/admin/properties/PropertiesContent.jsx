@@ -13,8 +13,15 @@ export default async function PropertiesContent() {
 
   return (
     <>
-      <PageHeader eyebrow="Admin panel" title="Properties" subtitle="Add new homes, and edit or remove listed ones.">
-        <Link href="/dashboard/properties/new" className={buttonVariants({ className: "h-10 gap-2 px-4" })}>
+      <PageHeader
+        eyebrow="Admin panel"
+        title="Properties"
+        subtitle="Add new homes, and edit or remove listed ones."
+      >
+        <Link
+          href="/dashboard/properties/new"
+          className={buttonVariants({ className: "h-10 gap-2 px-4" })}
+        >
           <Plus className="size-4" /> Add property
         </Link>
       </PageHeader>

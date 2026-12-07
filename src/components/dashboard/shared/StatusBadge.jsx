@@ -17,7 +17,7 @@ export default function StatusBadge({ status, className }) {
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.15em]",
         styles[status] || styles.cancelled,
-        className
+        className,
       )}
     >
       <span className="size-1.5 rounded-full bg-current" />

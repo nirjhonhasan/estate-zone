@@ -1,5 +1,12 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import UserAvatar from "@/components/user/UserAvatar";
 import RoleBadge from "@/components/user/RoleBadge";
 
@@ -30,12 +37,20 @@ export default function RecentUsersTable({ users }) {
                     <span className="font-medium">{user.name}</span>
                   </div>
                 </TableCell>
-                <TableCell className="hidden text-muted-foreground md:table-cell">{user.email}</TableCell>
+                <TableCell className="hidden text-muted-foreground md:table-cell">
+                  {user.email}
+                </TableCell>
                 <TableCell>
                   <RoleBadge role={user.role} />
                 </TableCell>
                 <TableCell className="hidden text-right text-muted-foreground sm:table-cell">
-                  {user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "-"}
+                  {user.createdAt
+                    ? new Date(user.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })
+                    : "-"}
                 </TableCell>
               </TableRow>
             ))}

@@ -8,7 +8,14 @@ export default function KeyFacts({ property }) {
     { icon: Ruler, label: "Size", value: property.size != null ? `${property.size} sqft` : null },
     { icon: LayoutGrid, label: "Type", value: property.category },
     { icon: CalendarDays, label: "Year built", value: property.yearBuilt },
-    { icon: Car, label: "Parking", value: property.parking != null ? `${property.parking} car${property.parking === 1 ? "" : "s"}` : null },
+    {
+      icon: Car,
+      label: "Parking",
+      value:
+        property.parking != null
+          ? `${property.parking} car${property.parking === 1 ? "" : "s"}`
+          : null,
+    },
   ].filter((fact) => fact.value != null && fact.value !== "");
 
   return (

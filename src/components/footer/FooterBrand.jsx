@@ -9,12 +9,16 @@ export default function FooterBrand() {
     <div className="min-w-0">
       <Logo />
       <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/50">
-        Honest listings, real photos and people who care. We help you find the place you&apos;ll call home.
+        Honest listings, real photos and people who care. We help you find the place you&apos;ll
+        call home.
       </p>
 
       <ul className="mt-6 space-y-3 text-sm">
         <li>
-          <a href={contact.phoneHref} className="group inline-flex items-center gap-3 text-white/70 transition-colors hover:text-primary">
+          <a
+            href={contact.phoneHref}
+            className="group inline-flex items-center gap-3 text-white/70 transition-colors hover:text-primary"
+          >
             <span className="flex size-8 items-center justify-center rounded-lg bg-white/5 transition-colors group-hover:bg-primary group-hover:text-black">
               <Phone className="size-4" />
             </span>
@@ -22,7 +26,10 @@ export default function FooterBrand() {
           </a>
         </li>
         <li>
-          <a href={contact.emailHref} className="group inline-flex max-w-full items-center gap-3 text-white/70 transition-colors hover:text-primary">
+          <a
+            href={contact.emailHref}
+            className="group inline-flex max-w-full items-center gap-3 text-white/70 transition-colors hover:text-primary"
+          >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 transition-colors group-hover:bg-primary group-hover:text-black">
               <Mail className="size-4" />
             </span>

@@ -8,7 +8,11 @@ const titles = {
 
 // "2026-12-15" -> "Tue, 15 December"
 function niceDate(date) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long" });
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "long",
+  });
 }
 
 // Shown after a request is saved

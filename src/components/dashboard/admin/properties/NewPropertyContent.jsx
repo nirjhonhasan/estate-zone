@@ -7,7 +7,11 @@ export default async function NewPropertyContent() {
   await requireAdmin();
   return (
     <>
-      <PageHeader eyebrow="Properties" title="Add a property" subtitle="Fill in the details. Fields with * are required." />
+      <PageHeader
+        eyebrow="Properties"
+        title="Add a property"
+        subtitle="Fill in the details. Fields with * are required."
+      />
       <PropertyForm />
     </>
   );

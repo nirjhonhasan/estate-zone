@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Camera, ChevronRight, Handshake, ShieldCheck } from "lucide-react";
 import HeroSearch from "./HeroSearch";
+import Container from "@/components/layout/Container";
 
 const promises = [
   { icon: ShieldCheck, label: "Verified listings" },
@@ -30,11 +31,13 @@ export default function PropertiesHero() {
       <div className="pointer-events-none absolute inset-y-0 left-1/3 w-1/3 animate-light-sweep bg-gradient-to-r from-transparent via-white/5 to-transparent" />
 
       {/* Text on the left, search on the right (big screens). Stacked on phones. */}
-      <div className="relative grid w-full grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-end lg:px-12">
+      <Container className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-end">
         <div className="min-w-0">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-white/50 animate-in fade-in duration-700">
-            <Link href="/" className="transition-colors hover:text-primary">Home</Link>
+            <Link href="/" className="transition-colors hover:text-primary">
+              Home
+            </Link>
             <ChevronRight className="size-3" />
             <span className="text-primary">Properties</span>
           </nav>
@@ -67,7 +70,7 @@ export default function PropertiesHero() {
             ))}
           </ul>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

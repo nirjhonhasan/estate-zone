@@ -5,6 +5,7 @@ import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import AuthButtons from "./AuthButtons";
 import MobileMenu from "./MobileMenu";
+import Container from "@/components/layout/Container";
 
 export default function Navbar() {
   // true when the page is scrolled down a little
@@ -29,14 +30,14 @@ export default function Navbar() {
       style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-700 animate-in fade-in slide-in-from-top-4 ${background}`}
     >
-      <nav className="flex h-full w-full items-center justify-between px-6 lg:px-12">
+      <Container as="nav" className="flex h-full items-center justify-between">
         <Logo />
         <NavLinks />
         <div className="hidden md:block">
           <AuthButtons />
         </div>
         <MobileMenu />
-      </nav>
+      </Container>
     </header>
   );
 }

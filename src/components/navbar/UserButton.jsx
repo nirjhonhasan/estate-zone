@@ -18,7 +18,9 @@ export default function UserButton({ user }) {
 
       {/* Name and role (hidden only on medium screens, where the navbar is tight) */}
       <span className="flex min-w-0 flex-col items-start text-left leading-tight md:hidden lg:flex">
-        <span className="max-w-24 truncate text-sm font-medium text-white sm:max-w-32">{user.name}</span>
+        <span className="max-w-24 truncate text-sm font-medium text-white sm:max-w-32">
+          {user.name}
+        </span>
         <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/90">
           {user.role || "customer"}
         </span>

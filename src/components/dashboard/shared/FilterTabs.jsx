@@ -12,12 +12,19 @@ export default function FilterTabs({ tabs, value, onChange }) {
             "flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs capitalize transition-colors",
             value === tab.value
               ? "border-primary bg-primary font-semibold text-primary-foreground"
-              : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
+              : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
           )}
         >
           {tab.label}
           {tab.count !== undefined && (
-            <span className={cn("rounded-full px-1.5 text-[10px]", value === tab.value ? "bg-black/15" : "bg-white/10")}>{tab.count}</span>
+            <span
+              className={cn(
+                "rounded-full px-1.5 text-[10px]",
+                value === tab.value ? "bg-black/15" : "bg-white/10",
+              )}
+            >
+              {tab.count}
+            </span>
           )}
         </button>
       ))}

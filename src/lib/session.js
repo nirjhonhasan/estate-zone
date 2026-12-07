@@ -5,7 +5,10 @@ import { connection } from "next/server";
 import { auth } from "@/lib/auth";
 
 // Get the signed-in session (or null). `cache` means it runs once per request.
+// `connection()` first: Better Auth reads the current time, which Next.js only allows
+// at request time (otherwise prefetching dynamic routes like /dashboard/.../[id] errors).
 export const getSession = cache(async () => {
+  await connection();
   return auth.api.getSession({ headers: await headers() });
 });
 

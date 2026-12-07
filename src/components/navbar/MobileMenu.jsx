@@ -13,11 +13,7 @@ export default function MobileMenu() {
   return (
     <div className="md:hidden">
       {/* Open / close button */}
-      <button
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle menu"
-        className="text-white"
-      >
+      <button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="text-white">
         {open ? <X className="size-6" /> : <Menu className="size-6" />}
       </button>
 

@@ -9,7 +9,11 @@ const field =
   "w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-primary/50";
 const label = "mb-2 block text-[11px] uppercase tracking-[0.2em] text-white/50";
 
-const buttonText = { visit: "Book my visit", buy: "Send purchase request", rent: "Send rent request" };
+const buttonText = {
+  visit: "Book my visit",
+  buy: "Send purchase request",
+  rent: "Send rent request",
+};
 const placeholders = {
   visit: "Anything we should know? (optional)",
   buy: "Your budget, questions or payment plan (optional)",
@@ -47,10 +51,19 @@ export default function BookingForm({ type, propertyId, minDate, onDone }) {
       {/* Date: visit day, or move-in day for rent */}
       {(type === "visit" || type === "rent") && (
         <div>
-          <label htmlFor="booking-date" className={label}>{type === "visit" ? "Visit date" : "Move-in date"}</label>
+          <label htmlFor="booking-date" className={label}>
+            {type === "visit" ? "Visit date" : "Move-in date"}
+          </label>
           <div className="relative">
             <CalendarDays className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/40" />
-            <input id="booking-date" type="date" name="date" min={minDate} required className={`${field} pl-9 [color-scheme:dark]`} />
+            <input
+              id="booking-date"
+              type="date"
+              name="date"
+              min={minDate}
+              required
+              className={`${field} pl-9 [color-scheme:dark]`}
+            />
           </div>
         </div>
       )}
@@ -58,25 +71,49 @@ export default function BookingForm({ type, propertyId, minDate, onDone }) {
       {type === "visit" && (
         <fieldset>
           <legend className={label}>Time</legend>
-          <ChoiceChips name="time" options={VISIT_TIMES.map((t) => ({ label: t, value: t }))} defaultValue={VISIT_TIMES[0]} />
+          <ChoiceChips
+            name="time"
+            options={VISIT_TIMES.map((t) => ({ label: t, value: t }))}
+            defaultValue={VISIT_TIMES[0]}
+          />
         </fieldset>
       )}
 
       <div>
-        <label htmlFor="booking-phone" className={label}>Phone number</label>
+        <label htmlFor="booking-phone" className={label}>
+          Phone number
+        </label>
         <div className="relative">
           <Phone className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/40" />
-          <input id="booking-phone" type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" className={`${field} pl-9`} />
+          <input
+            id="booking-phone"
+            type="tel"
+            name="phone"
+            required
+            placeholder="+880 1XXX-XXXXXX"
+            className={`${field} pl-9`}
+          />
         </div>
       </div>
 
       <div>
-        <label htmlFor="booking-message" className={label}>Message</label>
-        <textarea id="booking-message" name="message" rows={3} maxLength={500} placeholder={placeholders[type]} className={`${field} resize-none`} />
+        <label htmlFor="booking-message" className={label}>
+          Message
+        </label>
+        <textarea
+          id="booking-message"
+          name="message"
+          rows={3}
+          maxLength={500}
+          placeholder={placeholders[type]}
+          className={`${field} resize-none`}
+        />
       </div>
 
       {error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300 animate-in fade-in">{error}</p>
+        <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300 animate-in fade-in">
+          {error}
+        </p>
       )}
 
       <button

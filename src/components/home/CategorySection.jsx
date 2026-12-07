@@ -8,6 +8,7 @@ import { shortPrice } from "@/lib/format";
 import { propertiesUrl } from "@/components/properties/propertiesUrl";
 import SectionHeading from "./SectionHeading";
 import { categoryFallbacks } from "./homeData";
+import Container from "@/components/layout/Container";
 
 // "Browse by type": photo panels that grow wider on hover (big screens),
 // and a swipeable row on phones. Counts come from the database.
@@ -17,10 +18,14 @@ export default async function CategorySection() {
   if (categories.length === 0) return null;
 
   return (
-    <section className="w-full px-4 py-24 sm:px-6 md:py-32 lg:px-12">
+    <Container as="section" className="py-24 md:py-32">
       <SectionHeading
         eyebrow="Browse by type"
-        title={<>What kind of place <span className="text-primary">are you dreaming of?</span></>}
+        title={
+          <>
+            What kind of place <span className="text-primary">are you dreaming of?</span>
+          </>
+        }
         link={{ href: "/properties", label: "All properties" }}
       />
 
@@ -66,6 +71,6 @@ export default async function CategorySection() {
           ))}
         </div>
       </Reveal>
-    </section>
+    </Container>
   );
 }

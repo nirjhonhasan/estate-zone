@@ -36,7 +36,8 @@ export default function NotFoundScene() {
           This address isn&apos;t <span className="text-primary">on our map</span>
         </h1>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-white/55 animate-in fade-in slide-in-from-bottom-4 delay-500 duration-700 fill-mode-both sm:text-base">
-          The page you&apos;re looking for has moved out, was sold, or never existed. Let&apos;s get you back to finding a home.
+          The page you&apos;re looking for has moved out, was sold, or never existed. Let&apos;s get
+          you back to finding a home.
         </p>
 
         {/* Main buttons */}
@@ -54,7 +55,9 @@ export default function NotFoundScene() {
 
         {/* Other helpful pages */}
         <div className="mt-10 animate-in fade-in delay-1000 duration-700 fill-mode-both">
-          <p className="mb-3 text-[10px] uppercase tracking-[0.35em] text-white/40">Or try one of these</p>
+          <p className="mb-3 text-[10px] uppercase tracking-[0.35em] text-white/40">
+            Or try one of these
+          </p>
           <HelpLinks />
         </div>
       </div>

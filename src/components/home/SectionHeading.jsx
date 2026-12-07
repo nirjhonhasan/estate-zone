@@ -11,7 +11,7 @@ export default function SectionHeading({ eyebrow, title, text, link, center = fa
       className={cn(
         "mb-12 flex flex-col gap-6 md:mb-16",
         center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
-        className
+        className,
       )}
     >
       <Reveal className="max-w-2xl">
@@ -19,7 +19,9 @@ export default function SectionHeading({ eyebrow, title, text, link, center = fa
           {!center && <span className="h-px w-8 bg-primary" />}
           {eyebrow}
         </p>
-        <h2 className="mt-4 text-3xl leading-tight font-light text-white sm:text-4xl md:text-5xl">{title}</h2>
+        <h2 className="mt-4 text-3xl leading-tight font-light text-white sm:text-4xl md:text-5xl">
+          {title}
+        </h2>
         {text && <p className={cn("mt-4 text-white/55", center && "mx-auto max-w-xl")}>{text}</p>}
       </Reveal>
 

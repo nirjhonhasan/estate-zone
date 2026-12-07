@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getRedirectPath } from "@/lib/redirectPath";
+import { authChanged } from "@/lib/actions/authChanged";
 import { Mail, User } from "lucide-react";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { signUp } from "@/lib/auth-client";
@@ -52,6 +53,8 @@ export default function RegisterForm() {
       setError(error.message || "Sign up failed");
       return;
     }
+    // Forget pages remembered while signed out, then go where the user wanted
+    await authChanged();
     router.push(getRedirectPath());
   }
 
@@ -59,26 +62,49 @@ export default function RegisterForm() {
     <form onSubmit={handleSubmit}>
       <FieldGroup className="gap-5">
         <Field className={`${appear} delay-100`}>
-          <FieldLabel htmlFor="name" className={label}>Full name</FieldLabel>
+          <FieldLabel htmlFor="name" className={label}>
+            Full name
+          </FieldLabel>
           <IconInput icon={User} id="name" name="name" placeholder="Your name" required />
         </Field>
 
         <Field className={`${appear} delay-150`}>
-          <FieldLabel htmlFor="email" className={label}>Email</FieldLabel>
-          <IconInput icon={Mail} id="email" name="email" type="email" placeholder="you@example.com" required />
+          <FieldLabel htmlFor="email" className={label}>
+            Email
+          </FieldLabel>
+          <IconInput
+            icon={Mail}
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          />
         </Field>
 
         <Field className={`${appear} delay-200`}>
-          <FieldLabel htmlFor="password" className={label}>Password</FieldLabel>
-          <PasswordInput id="password" name="password" placeholder="At least 8 characters" required />
+          <FieldLabel htmlFor="password" className={label}>
+            Password
+          </FieldLabel>
+          <PasswordInput
+            id="password"
+            name="password"
+            placeholder="At least 8 characters"
+            required
+          />
         </Field>
 
         <Field className={`${appear} delay-300`}>
-          <FieldLabel htmlFor="confirmPassword" className={label}>Confirm password</FieldLabel>
-          <PasswordInput id="confirmPassword" name="confirmPassword" placeholder="Type it again" required />
-          <FieldDescription className="text-white/40">
-            Use 8 or more characters.
-          </FieldDescription>
+          <FieldLabel htmlFor="confirmPassword" className={label}>
+            Confirm password
+          </FieldLabel>
+          <PasswordInput
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Type it again"
+            required
+          />
+          <FieldDescription className="text-white/40">Use 8 or more characters.</FieldDescription>
         </Field>
 
         {error && (

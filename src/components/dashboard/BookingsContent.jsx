@@ -16,7 +16,11 @@ export default async function BookingsContent() {
     const bookings = await getAllBookings();
     return (
       <>
-        <PageHeader eyebrow="Admin panel" title="Bookings" subtitle="Approve or reject visit, buy and rent requests." />
+        <PageHeader
+          eyebrow="Admin panel"
+          title="Bookings"
+          subtitle="Approve or reject visit, buy and rent requests."
+        />
         <AdminBookingsTable bookings={bookings} />
       </>
     );
@@ -28,7 +32,11 @@ export default async function BookingsContent() {
 
   return (
     <>
-      <PageHeader eyebrow="My account" title="My bookings" subtitle="Your visit, buy and rent requests, and their status." />
+      <PageHeader
+        eyebrow="My account"
+        title="My bookings"
+        subtitle="Your visit, buy and rent requests, and their status."
+      />
       <MyBookings bookings={bookings} />
     </>
   );

@@ -27,7 +27,7 @@ export default function UserAvatar({ user, className, textClassName }) {
       <AvatarFallback
         className={cn(
           "rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 font-semibold text-black",
-          textClassName
+          textClassName,
         )}
       >
         {getInitials(user.name)}

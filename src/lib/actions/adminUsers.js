@@ -15,7 +15,9 @@ export async function setUserRole(userId, role) {
   const _id = toObjectId(userId);
   if (!_id) return { ok: false, error: "User not found." };
 
-  const result = await db.collection("user").updateOne({ _id }, { $set: { role, updatedAt: new Date() } });
+  const result = await db
+    .collection("user")
+    .updateOne({ _id }, { $set: { role, updatedAt: new Date() } });
   if (result.matchedCount === 0) return { ok: false, error: "User not found." };
 
   refresh();
