@@ -25,6 +25,8 @@ export default function Navbar() {
 
   return (
     <header
+      // Keeps the navbar still during page change animations (see globals.css)
+      style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-700 animate-in fade-in slide-in-from-top-4 ${background}`}
     >
       <nav className="flex h-full w-full items-center justify-between px-6 lg:px-12">

@@ -81,6 +81,10 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Sample data: run `npm run seed` in estate-server (`data/sampleProperties.js`). Samples have `sample: true` and are replaced on each run.
 - Other site pages: `/about`, `/contact` (contact form → `contactMessages` collection), the footer newsletter (→ `newsletter` collection), and `app/not-found.js`.
 
+### Page transitions
+- These use React `<ViewTransition>` (no library) through `components/motion/PageTransition.jsx`. It is rendered by `template.js` files in `(main)`, `(main)/properties`, `(auth)`, `dashboard`, `dashboard/properties` and `dashboard/bookings`. A template mounts again on each navigation, which is why the animation lives in templates and not in layouts. For a new nested folder whose sub-pages should animate, add the same `template.js`.
+- The CSS is in `globals.css` (`.page-exit` / `.page-enter`; root snapshot not animated). The navbar (`site-header`) and dashboard top bar (`dashboard-header`) have a `viewTransitionName`, so they stay still on top. Search-param changes and browser Back/Forward don't animate.
+
 ### Homepage (`src/app/(main)/page.js`, `components/home/`)
 - Sections in order: `Hero` (with `HomeSearch` → `/properties?purpose=&q=&category=`), `CategorySection`, `FeaturedSection`, `StatsSection`, `WhySection`, `CitiesSection`, `HowItWorks`, `Testimonials`, `HomeCTA`.
 - Database sections (category, featured, stats, cities) are async and call `await connection()`. Each one streams inside its own `<Suspense>` with `SectionSkeleton`, and returns `null` when the database is empty. Their data comes from `src/lib/home.js`.
