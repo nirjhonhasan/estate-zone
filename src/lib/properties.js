@@ -86,7 +86,7 @@ function toMongoQuery(filters) {
 }
 
 // Only the fields a card needs (plain values, safe to send to the browser)
-function toCard(doc) {
+export function toCard(doc) {
   return {
     id: doc._id.toString(),
     title: doc.title || "Untitled property",

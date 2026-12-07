@@ -150,6 +150,18 @@
   /* Hanging sign swinging gently (404 page) */
   --animate-swing: swing 4s ease-in-out infinite;
 
+  /* Same band, moving the other way (homepage reviews) */
+  --animate-marquee-reverse: marquee 45s linear infinite reverse;
+  /* A word rising out of a hidden line (homepage headline) */
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Soft ring growing out of a dot ("live" badge) */
+  --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes rise {
+    from { transform: translateY(110%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
   @keyframes swing {
     0%, 100% { transform: rotate(-4deg); }
     50% { transform: rotate(4deg); }

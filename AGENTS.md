@@ -81,6 +81,12 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Sample data: run `npm run seed` in estate-server (`data/sampleProperties.js`). Samples have `sample: true` and are replaced on each run.
 - Other site pages: `/about`, `/contact` (contact form → `contactMessages` collection), the footer newsletter (→ `newsletter` collection), and `app/not-found.js`.
 
+### Homepage (`src/app/(main)/page.js`, `components/home/`)
+- Sections in order: `Hero` (with `HomeSearch` → `/properties?purpose=&q=&category=`), `CategorySection`, `FeaturedSection`, `StatsSection`, `WhySection`, `CitiesSection`, `HowItWorks`, `Testimonials`, `HomeCTA`.
+- Database sections (category, featured, stats, cities) are async and call `await connection()`. Each one streams inside its own `<Suspense>` with `SectionSkeleton`, and returns `null` when the database is empty. Their data comes from `src/lib/home.js`.
+- Fixed text (headline words, features, steps, **sample reviews to replace**) lives in `components/home/homeData.js`.
+- Animations: `Reveal`/`CountUp`/`SpotlightCard` in `components/motion/`, plus CSS keyframes in `globals.css` (`rise`, `marquee-reverse`, `ping-slow`, …). All of them respect `motion-reduce`.
+
 ### Admin dashboard
 - Guards in `src/lib/session.js`: `requireAdmin()` (pages; redirects non-admins to `/dashboard`) and `getAdmin()` (server actions; returns null if not admin). Every admin action checks again on the server.
 - Admin reads are in `src/lib/admin.js`. Mutations are server actions in `src/lib/actions/`: `adminUsers` (`setUserRole`; an admin can't change their own role), `adminProperties` (create/update/delete; delete cancels open bookings), `adminBookings` (`reviewBooking` approve/reject pending only), `adminMessages`, `payments`.
